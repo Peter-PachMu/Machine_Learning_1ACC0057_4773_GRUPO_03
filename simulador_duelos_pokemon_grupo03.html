@@ -1276,8 +1276,7 @@ table.hist th{color:var(--mu);font-weight:600;white-space:nowrap}
 
 <script id="sb-history">
 (() => {
-  // === REEMPLAZA CON TUS CREDENCIALES DE SUPABASE ===
-  const SUPABASE_URL = "https://hbymuwgbocdqqmxpxzjd.supabase.co/rest/v1/";
+  const SUPABASE_URL = "https://hbymuwgbocdqqmxpxzjd.supabase.co";
   const SUPABASE_ANON_KEY = "sb_publishable_N7v7AUkhtIfW0pC5W8kmdA_eouNPhdR";
   const TABLE = "predicciones_pokemon";
 
@@ -1315,13 +1314,12 @@ table.hist th{color:var(--mu);font-weight:600;white-space:nowrap}
   }
 
   function getHeaders(extra = {}) {
-    return {
-      "Content-Type": "application/json",
-      "apikey": SUPABASE_ANON_KEY,
-      "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
-      ...extra
-    };
-  }
+  return {
+    "Content-Type": "application/json",
+    "apikey": SUPABASE_ANON_KEY,
+    ...extra
+  };
+}
 
   async function cargarHistorial() {
     if (!configured) {
