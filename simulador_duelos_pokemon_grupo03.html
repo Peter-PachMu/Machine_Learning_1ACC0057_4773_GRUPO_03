@@ -1322,10 +1322,11 @@ table.hist th{color:var(--mu);font-weight:600;white-space:nowrap}
 }
 
   async function cargarHistorial() {
-    if (!configured) {
-      bodyEl.innerHTML = `<div class="note warn">Configura <code>SUPABASE_URL</code> y <code>SUPABASE_ANON_KEY</code> en el script para activar el historial.</div>`;
-      return;
-    }
+    // if (!configured) {
+    //   bodyEl.innerHTML = `<div class="note warn">Configura <code>SUPABASE_URL</code> y <code>SUPABASE_ANON_KEY</code> en el script para activar el historial.</div>`;
+    //   return;
+    // }
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${await resp.text()}`);
     try {
       const url = `${SUPABASE_URL}/rest/v1/${TABLE}?select=created_at,modelo,equipo_a,equipo_b,prob_a,ganador&order=created_at.desc&limit=10`;
       const resp = await fetch(url, { headers: getHeaders() });
@@ -1374,10 +1375,11 @@ table.hist th{color:var(--mu);font-weight:600;white-space:nowrap}
   }
 
   async function guardarPrediccion() {
-    if (!configured) {
-      alert("Primero pega tu SUPABASE_URL y SUPABASE_ANON_KEY en el HTML.");
-      return;
-    }
+    // if (!configured) {
+    //   alert("Primero pega tu SUPABASE_URL y SUPABASE_ANON_KEY en el HTML.");
+    //   return;
+    // }
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${await resp.text()}`);
     const equipoA = [...document.querySelectorAll("#sa .slot input")].map(i => i.value.trim()).filter(Boolean);
     const equipoB = [...document.querySelectorAll("#sb .slot input")].map(i => i.value.trim()).filter(Boolean);
     const barA = document.querySelector("#res .bar > div");
