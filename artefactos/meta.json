@@ -1,24 +1,54 @@
 {
+  "CatBoost (24 variables)": {
+    "accuracy": 0.8715,
+    "roc_auc": 0.9465,
+    "nota": "Versión de 24 variables (compatible con el dashboard actual). Con equipos nunca vistos: accuracy ~82.2%.",
+    "val_roc_auc": 0.942
+  },
+  "CatBoost (27 variables, con variables de duelo)": {
+    "accuracy": 0.9253,
+    "roc_auc": 0.9789,
+    "nota": "Incluye variables de duelo (ver sección H4-3). Con equipos nunca vistos: accuracy ~89.3%. El dashboard debe calcular esas variables para usarlo.",
+    "accuracy_ic95": [
+      0.9125,
+      0.9388
+    ],
+    "val_roc_auc": 0.969
+  },
   "Gradient Boosting (24 variables)": {
-    "accuracy": 0.8802,
-    "roc_auc": 0.9473,
-    "nota": "Mejor modelo en test. Con equipos nunca vistos baja a cerca de 82%."
+    "accuracy": 0.8674,
+    "roc_auc": 0.9421,
+    "nota": "Con equipos nunca vistos la accuracy baja a cerca de 82.3%.",
+    "val_roc_auc": 0.9409
   },
   "Regresión Logística (base, 9 variables)": {
     "accuracy": 0.8513,
     "roc_auc": 0.9314,
-    "nota": "Modelo del Hito 2: simple y generaliza igual o mejor con equipos nuevos (cerca de 83%)."
+    "nota": "Modelo del Hito 2: simple. Con equipos nunca vistos obtiene cerca de 82.8% (parecido al de los modelos complejos).",
+    "val_roc_auc": 0.9316
   },
   "importancia": {
-    "diff_sum_Speed": 0.3105,
-    "diff_mv_n_priority": 0.0065,
-    "diff_mv_n_status": 0.0052,
-    "diff_rol_0": 0.005,
-    "diff_sum_HP": 0.0049,
-    "speed_adv_second_mas_rapido": 0.0028,
-    "diff_sum_Attack": 0.0024,
+    "diff_cruces_veloz": 0.3895,
+    "diff_mv_n_priority": 0.003,
+    "diff_rol_1": 0.0023,
+    "diff_ko_ratio": 0.0022,
+    "diff_n_legendary": 0.0021,
     "diff_mv_top4_power": 0.002,
-    "diff_mv_coverage": 0.0019,
-    "diff_n_legendary": 0.0016
+    "diff_sum_HP": 0.0018,
+    "diff_rol_2": 0.0015,
+    "diff_mv_n_status": 0.0015,
+    "diff_duelos": 0.0015
+  },
+  "Gradient Boosting (27 variables)": {
+    "accuracy": 0.9293,
+    "roc_auc": 0.9773,
+    "val_roc_auc": 0.9682,
+    "nota": "Gradient Boosting con las mismas 27 variables (incluye variables de duelo y movimientos más usados)."
+  },
+  "Modelo mejorado: combinación CatBoost + Gradient Boosting (27 variables)": {
+    "accuracy": 0.932,
+    "roc_auc": 0.9793,
+    "val_roc_auc": 0.9695,
+    "nota": "Promedio de las probabilidades de CatBoost y Gradient Boosting (27 variables). Frente a CatBoost la diferencia de accuracy en test fue de +0.0066 (IC95 % [+0.0007, +0.0135]): no es una mejora significativa."
   }
 }
