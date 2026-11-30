@@ -1242,4 +1242,190 @@ button.btn-mc:hover{border-color:#22c55e;background:rgba(34,197,94,0.12)}
 })();
 </script>
 
+<style id="sb-styles">
+button.btn-save{
+  border-color:rgba(34,197,94,0.5);
+  color:#86efac;
+}
+button.btn-save:hover{
+  border-color:var(--ok);
+  background:rgba(34,197,94,0.14);
+}
+button.btn-save:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+  transform:none;
+}
+#hist-card{margin-top:14px}
+.hist-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px;flex-wrap:wrap;margin-bottom:8px;
+}
+.hist-head h3{margin:0;font-size:15px;font-weight:700}
+.hist-wrap{overflow-x:auto}
+table.hist{width:100%;border-collapse:collapse;font-size:12px}
+table.hist th,table.hist td{
+  padding:7px 8px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top;
+}
+table.hist th{color:var(--mu);font-weight:600;white-space:nowrap}
+.tag-a{color:#60a5fa;font-weight:700}
+.tag-b{color:#fb923c;font-weight:700}
+.tag-e{color:var(--mu);font-weight:700}
+.sb-msg{font-size:12px;margin-top:6px;min-height:18px}
+</style>
+
+<script id="sb-history">
+(() => {
+  // === REEMPLAZA CON TUS CREDENCIALES DE SUPABASE ===
+  const SUPABASE_URL = "https://hbymuwgbocdqqmxpxzjd.supabase.co/rest/v1/";
+  const SUPABASE_ANON_KEY = "sb_publishable_N7v7AUkhtIfW0pC5W8kmdA_eouNPhdR";
+  const TABLE = "predicciones_pokemon";
+
+  const row = document.querySelector(".row");
+  const resCard = document.getElementById("res");
+  if (!row || !resCard) return;
+
+  // Botón de guardar
+  const btnSave = document.createElement("button");
+  btnSave.className = "btn-save";
+  btnSave.textContent = "💾 Guardar predicción";
+  row.appendChild(btnSave);
+
+  // Tarjeta de historial reciente
+  const histCard = document.createElement("div");
+  histCard.className = "card";
+  histCard.id = "hist-card";
+  histCard.innerHTML = `
+    <div class="hist-head">
+      <h3>📜 Historial reciente de predicciones</h3>
+      <button id="btn-reload-hist" style="padding:5px 10px;font-size:12px">↻ Actualizar</button>
+    </div>
+    <div class="sb-msg" id="sb-msg"></div>
+    <div class="hist-wrap" id="hist-body"><div class="note">Cargando historial...</div></div>
+  `;
+  resCard.insertAdjacentElement("afterend", histCard);
+
+  const msgEl = document.getElementById("sb-msg");
+  const bodyEl = document.getElementById("hist-body");
+  const configured = !SUPABASE_URL.includes("TU-PROYECTO") && !SUPABASE_ANON_KEY.includes("TU_ANON_KEY");
+
+  function setMsg(txt, isErr = false) {
+    msgEl.style.color = isErr ? "#f87171" : "#4ade80";
+    msgEl.textContent = txt;
+  }
+
+  function getHeaders(extra = {}) {
+    return {
+      "Content-Type": "application/json",
+      "apikey": SUPABASE_ANON_KEY,
+      "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+      ...extra
+    };
+  }
+
+  async function cargarHistorial() {
+    if (!configured) {
+      bodyEl.innerHTML = `<div class="note warn">Configura <code>SUPABASE_URL</code> y <code>SUPABASE_ANON_KEY</code> en el script para activar el historial.</div>`;
+      return;
+    }
+    try {
+      const url = `${SUPABASE_URL}/rest/v1/${TABLE}?select=created_at,modelo,equipo_a,equipo_b,prob_a,ganador&order=created_at.desc&limit=10`;
+      const resp = await fetch(url, { headers: getHeaders() });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const rows = await resp.json();
+
+      if (!rows.length) {
+        bodyEl.innerHTML = `<div class="note">Aún no hay predicciones guardadas.</div>`;
+        return;
+      }
+
+      const trs = rows.map(r => {
+        const fecha = new Date(r.created_at).toLocaleString("es-PE", {
+          day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"
+        });
+        const cls = r.ganador === "Equipo A" ? "tag-a" : (r.ganador === "Equipo B" ? "tag-b" : "tag-e");
+        const pWin = r.ganador === "Equipo A" ? Number(r.prob_a) : (100 - Number(r.prob_a));
+        return `
+          <tr>
+            <td style="white-space:nowrap;color:var(--mu)">${fecha}</td>
+            <td><span class="pill">${r.modelo}</span></td>
+            <td>${(r.equipo_a || []).join(", ")}</td>
+            <td>${(r.equipo_b || []).join(", ")}</td>
+            <td class="${cls}" style="white-space:nowrap">${r.ganador} (${pWin.toFixed(1)}%)</td>
+          </tr>
+        `;
+      }).join("");
+
+      bodyEl.innerHTML = `
+        <table class="hist">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Modelo</th>
+              <th>Equipo A</th>
+              <th>Equipo B</th>
+              <th>Predicción</th>
+            </tr>
+          </thead>
+          <tbody>${trs}</tbody>
+        </table>
+      `;
+    } catch (err) {
+      bodyEl.innerHTML = `<div class="note warn">No se pudo cargar el historial (${err.message}).</div>`;
+    }
+  }
+
+  async function guardarPrediccion() {
+    if (!configured) {
+      alert("Primero pega tu SUPABASE_URL y SUPABASE_ANON_KEY en el HTML.");
+      return;
+    }
+    const equipoA = [...document.querySelectorAll("#sa .slot input")].map(i => i.value.trim()).filter(Boolean);
+    const equipoB = [...document.querySelectorAll("#sb .slot input")].map(i => i.value.trim()).filter(Boolean);
+    const barA = document.querySelector("#res .bar > div");
+
+    if (equipoA.length < 6 || equipoB.length < 6 || !barA) {
+      setMsg("Completa los 12 Pokémon para poder guardar la predicción.", true);
+      return;
+    }
+
+    const probA = parseFloat(barA.style.width);
+    if (isNaN(probA)) {
+      setMsg("No se pudo leer la probabilidad del resultado.", true);
+      return;
+    }
+
+    const ganador = probA > 50 ? "Equipo A" : (probA < 50 ? "Equipo B" : "Empate");
+    const modelo = document.getElementById("modo")?.value || "default";
+
+    btnSave.disabled = true;
+    btnSave.textContent = "Guardando...";
+    try {
+      const resp = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}`, {
+        method: "POST",
+        headers: getHeaders({ "Prefer": "return=minimal" }),
+        body: JSON.stringify({
+          modelo,
+          equipo_a: equipoA,
+          equipo_b: equipoB,
+          prob_a: Number(probA.toFixed(2)),
+          ganador
+        })
+      });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      setMsg(`✅ Guardado: ${ganador} (${(ganador === "Equipo A" ? probA : 100 - probA).toFixed(1)}%).`);
+      await cargarHistorial();
+    } catch (err) {
+      setMsg(`❌ Error al guardar (${err.message}). Revisa las políticas RLS y tus llaves.`, true);
+    } finally {
+      btnSave.disabled = false;
+      btnSave.textContent = "💾 Guardar predicción";
+    }
+  }
+
+  btnSave.addEventListener("click", guardarPrediccion);
+  document.getElementById("btn-reload-hist").addEventListener("click", cargarHistorial);
+  cargarHistorial();
+})();
+</script>
 </body></html>

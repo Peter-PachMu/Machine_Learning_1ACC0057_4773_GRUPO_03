@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/simulador_duelos_pokemon_grupo03.html" }
+  ]
+}
