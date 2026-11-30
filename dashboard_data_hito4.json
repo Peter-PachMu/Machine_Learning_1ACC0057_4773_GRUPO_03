@@ -1,0 +1,648 @@
+{
+  "hito4_fuente_movimientos": "usados",
+  "hito4_movimientos_comparacion_val": [
+    {
+      "index": "Base (sin movimientos)",
+      "accuracy": 0.8477,
+      "precision": 0.9068,
+      "recall": 0.8395,
+      "f1": 0.8719,
+      "roc_auc": 0.9316
+    },
+    {
+      "index": "Base + movimientos por poder (versión anterior)",
+      "accuracy": 0.8544,
+      "precision": 0.9118,
+      "recall": 0.8461,
+      "f1": 0.8777,
+      "roc_auc": 0.9381
+    },
+    {
+      "index": "Base + movimientos más usados (Showdown)",
+      "accuracy": 0.8504,
+      "precision": 0.9054,
+      "recall": 0.8461,
+      "f1": 0.8747,
+      "roc_auc": 0.9319
+    },
+    {
+      "index": "Todo (24 vars) con movimientos por poder",
+      "accuracy": 0.8625,
+      "precision": 0.9149,
+      "recall": 0.857,
+      "f1": 0.885,
+      "roc_auc": 0.9417
+    },
+    {
+      "index": "Todo (24 vars) con movimientos más usados",
+      "accuracy": 0.8592,
+      "precision": 0.9115,
+      "recall": 0.8548,
+      "f1": 0.8823,
+      "roc_auc": 0.9379
+    }
+  ],
+  "hito4_ablacion_bloques_val": [
+    {
+      "conjunto": "Base (Hito 2)",
+      "n_variables": 9,
+      "accuracy": 0.8477,
+      "precision": 0.9068,
+      "recall": 0.8395,
+      "f1": 0.8719,
+      "roc_auc": 0.9316
+    },
+    {
+      "conjunto": "+ Tipos",
+      "n_variables": 10,
+      "accuracy": 0.8531,
+      "precision": 0.9116,
+      "recall": 0.8439,
+      "f1": 0.8764,
+      "roc_auc": 0.9327
+    },
+    {
+      "conjunto": "+ Movimientos",
+      "n_variables": 13,
+      "accuracy": 0.8504,
+      "precision": 0.9054,
+      "recall": 0.8461,
+      "f1": 0.8747,
+      "roc_auc": 0.9319
+    },
+    {
+      "conjunto": "+ Roles y estilos",
+      "n_variables": 19,
+      "accuracy": 0.8565,
+      "precision": 0.9111,
+      "recall": 0.8504,
+      "f1": 0.8797,
+      "roc_auc": 0.9361
+    },
+    {
+      "conjunto": "Todo",
+      "n_variables": 24,
+      "accuracy": 0.8592,
+      "precision": 0.9115,
+      "recall": 0.8548,
+      "f1": 0.8823,
+      "roc_auc": 0.9379
+    },
+    {
+      "conjunto": "Base + duelo",
+      "n_variables": 12,
+      "accuracy": 0.8942,
+      "precision": 0.9327,
+      "recall": 0.893,
+      "f1": 0.9124,
+      "roc_auc": 0.9591
+    },
+    {
+      "conjunto": "Todo + duelo",
+      "n_variables": 27,
+      "accuracy": 0.8982,
+      "precision": 0.9361,
+      "recall": 0.8963,
+      "f1": 0.9158,
+      "roc_auc": 0.9631
+    }
+  ],
+  "hito4_cv_gridsearch": [
+    {
+      "modelo": "Reg. Logística",
+      "cv_roc_auc": 0.9711,
+      "cv_std": 0.0037,
+      "mejores_hiperparametros": {
+        "C": 1.0
+      }
+    },
+    {
+      "modelo": "Random Forest",
+      "cv_roc_auc": 0.97,
+      "cv_std": 0.0049,
+      "mejores_hiperparametros": {
+        "max_depth": null,
+        "min_samples_leaf": 3,
+        "n_estimators": 300
+      }
+    },
+    {
+      "modelo": "Gradient Boosting",
+      "cv_roc_auc": 0.9739,
+      "cv_std": 0.0048,
+      "mejores_hiperparametros": {
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "max_iter": 300
+      }
+    },
+    {
+      "modelo": "CatBoost",
+      "cv_roc_auc": 0.9753,
+      "cv_std": 0.0044,
+      "mejores_hiperparametros": {
+        "depth": 6,
+        "iterations": 600,
+        "l2_leaf_reg": 10,
+        "learning_rate": 0.08
+      }
+    }
+  ],
+  "hito4_comparacion_val": [
+    {
+      "conjunto": "Base (Hito 2)",
+      "modelo": "Reg. Logística",
+      "accuracy": 0.8477,
+      "precision": 0.9068,
+      "recall": 0.8395,
+      "f1": 0.8719,
+      "roc_auc": 0.9316
+    },
+    {
+      "conjunto": "Base (Hito 2)",
+      "modelo": "Random Forest",
+      "accuracy": 0.8504,
+      "precision": 0.8916,
+      "recall": 0.8624,
+      "f1": 0.8768,
+      "roc_auc": 0.9314
+    },
+    {
+      "conjunto": "Base (Hito 2)",
+      "modelo": "Gradient Boosting",
+      "accuracy": 0.8403,
+      "precision": 0.8925,
+      "recall": 0.8428,
+      "f1": 0.8669,
+      "roc_auc": 0.9299
+    },
+    {
+      "conjunto": "Base (Hito 2)",
+      "modelo": "CatBoost",
+      "accuracy": 0.8403,
+      "precision": 0.888,
+      "recall": 0.8483,
+      "f1": 0.8677,
+      "roc_auc": 0.9293
+    },
+    {
+      "conjunto": "Todo",
+      "modelo": "Reg. Logística",
+      "accuracy": 0.8592,
+      "precision": 0.9115,
+      "recall": 0.8548,
+      "f1": 0.8823,
+      "roc_auc": 0.9379
+    },
+    {
+      "conjunto": "Todo",
+      "modelo": "Random Forest",
+      "accuracy": 0.8625,
+      "precision": 0.9064,
+      "recall": 0.8668,
+      "f1": 0.8862,
+      "roc_auc": 0.9389
+    },
+    {
+      "conjunto": "Todo",
+      "modelo": "Gradient Boosting",
+      "accuracy": 0.8625,
+      "precision": 0.8982,
+      "recall": 0.8766,
+      "f1": 0.8873,
+      "roc_auc": 0.9409
+    },
+    {
+      "conjunto": "Todo",
+      "modelo": "CatBoost",
+      "accuracy": 0.8625,
+      "precision": 0.8929,
+      "recall": 0.8832,
+      "f1": 0.888,
+      "roc_auc": 0.942
+    },
+    {
+      "conjunto": "Todo + duelo",
+      "modelo": "Reg. Logística",
+      "accuracy": 0.8982,
+      "precision": 0.9361,
+      "recall": 0.8963,
+      "f1": 0.9158,
+      "roc_auc": 0.9631
+    },
+    {
+      "conjunto": "Todo + duelo",
+      "modelo": "Random Forest",
+      "accuracy": 0.9036,
+      "precision": 0.9407,
+      "recall": 0.9007,
+      "f1": 0.9202,
+      "roc_auc": 0.9647
+    },
+    {
+      "conjunto": "Todo + duelo",
+      "modelo": "Gradient Boosting",
+      "accuracy": 0.9057,
+      "precision": 0.935,
+      "recall": 0.9105,
+      "f1": 0.9226,
+      "roc_auc": 0.9682
+    },
+    {
+      "conjunto": "Todo + duelo",
+      "modelo": "CatBoost",
+      "accuracy": 0.9097,
+      "precision": 0.9393,
+      "recall": 0.9127,
+      "f1": 0.9258,
+      "roc_auc": 0.969
+    }
+  ],
+  "hito4_test_comparacion": [
+    {
+      "index": "Base Hito 2 (Reg. Logística)",
+      "accuracy": 0.8513,
+      "precision": 0.9067,
+      "recall": 0.844,
+      "f1": 0.8742,
+      "roc_auc": 0.9314
+    },
+    {
+      "index": "Hito 4 (CatBoost + Todo + duelo)",
+      "accuracy": 0.9253,
+      "precision": 0.9464,
+      "recall": 0.9308,
+      "f1": 0.9385,
+      "roc_auc": 0.9789
+    }
+  ],
+  "hito4_test_todos_24vars": [
+    {
+      "index": "Reg. Logística",
+      "accuracy": 0.8634,
+      "precision": 0.9115,
+      "recall": 0.8604,
+      "f1": 0.8852,
+      "roc_auc": 0.9409
+    },
+    {
+      "index": "Random Forest",
+      "accuracy": 0.8641,
+      "precision": 0.9078,
+      "recall": 0.8659,
+      "f1": 0.8864,
+      "roc_auc": 0.9418
+    },
+    {
+      "index": "Gradient Boosting",
+      "accuracy": 0.8674,
+      "precision": 0.8983,
+      "recall": 0.8835,
+      "f1": 0.8909,
+      "roc_auc": 0.9421
+    },
+    {
+      "index": "CatBoost",
+      "accuracy": 0.8715,
+      "precision": 0.8981,
+      "recall": 0.8912,
+      "f1": 0.8946,
+      "roc_auc": 0.9465
+    }
+  ],
+  "hito4_test_todos_27vars": [
+    {
+      "index": "Reg. Logística",
+      "accuracy": 0.9159,
+      "precision": 0.9475,
+      "recall": 0.9132,
+      "f1": 0.9301,
+      "roc_auc": 0.9748
+    },
+    {
+      "index": "Random Forest",
+      "accuracy": 0.9179,
+      "precision": 0.9487,
+      "recall": 0.9154,
+      "f1": 0.9318,
+      "roc_auc": 0.9748
+    },
+    {
+      "index": "Gradient Boosting",
+      "accuracy": 0.9293,
+      "precision": 0.9448,
+      "recall": 0.9396,
+      "f1": 0.9421,
+      "roc_auc": 0.9773
+    },
+    {
+      "index": "CatBoost",
+      "accuracy": 0.9253,
+      "precision": 0.9464,
+      "recall": 0.9308,
+      "f1": 0.9385,
+      "roc_auc": 0.9789
+    }
+  ],
+  "hito4_importancia_permutacion": {
+    "diff_cruces_veloz": 0.3895,
+    "diff_mv_n_priority": 0.003,
+    "diff_rol_1": 0.0023,
+    "diff_ko_ratio": 0.0022,
+    "diff_n_legendary": 0.0021,
+    "diff_mv_top4_power": 0.002,
+    "diff_sum_HP": 0.0018,
+    "diff_rol_2": 0.0015,
+    "diff_mv_n_status": 0.0015,
+    "diff_duelos": 0.0015
+  },
+  "hito4_test_ic95": {
+    "accuracy": [
+      0.9125,
+      0.9388
+    ],
+    "roc_auc": [
+      0.9723,
+      0.9846
+    ]
+  },
+  "hito4_brier": {
+    "modelo_final": 0.0532,
+    "baseline_hito2": 0.1052
+  },
+  "hito4_error_por_dif_velocidad": [
+    {
+      "dif_vel": "0-25",
+      "combates": 382,
+      "acc_modelo": 0.877,
+      "acc_regla_mas_rapido": 0.607
+    },
+    {
+      "dif_vel": "26-50",
+      "combates": 306,
+      "acc_modelo": 0.879,
+      "acc_regla_mas_rapido": 0.742
+    },
+    {
+      "dif_vel": "51-100",
+      "combates": 444,
+      "acc_modelo": 0.946,
+      "acc_regla_mas_rapido": 0.919
+    },
+    {
+      "dif_vel": "101-200",
+      "combates": 312,
+      "acc_modelo": 0.99,
+      "acc_regla_mas_rapido": 0.981
+    },
+    {
+      "dif_vel": ">200",
+      "combates": 42,
+      "acc_modelo": 1.0,
+      "acc_regla_mas_rapido": 1.0
+    }
+  ],
+  "hito4_ablacion_velocidad": [
+    {
+      "variante": "Regla: gana el más rápido",
+      "modelo": "-",
+      "accuracy": 0.8176,
+      "roc_auc": null,
+      "acc_parejos": 0.6672
+    },
+    {
+      "variante": "Solo velocidad",
+      "modelo": "Reg. Logística",
+      "accuracy": 0.8425,
+      "roc_auc": 0.9243,
+      "acc_parejos": 0.7209
+    },
+    {
+      "variante": "Solo velocidad",
+      "modelo": "CatBoost",
+      "accuracy": 0.8385,
+      "roc_auc": 0.9226,
+      "acc_parejos": 0.7122
+    },
+    {
+      "variante": "Todo SIN velocidad (24 vars)",
+      "modelo": "Reg. Logística",
+      "accuracy": 0.7571,
+      "roc_auc": 0.8294,
+      "acc_parejos": 0.6497
+    },
+    {
+      "variante": "Todo SIN velocidad (24 vars)",
+      "modelo": "CatBoost",
+      "accuracy": 0.8028,
+      "roc_auc": 0.8733,
+      "acc_parejos": 0.7137
+    },
+    {
+      "variante": "Todo (24 vars, con velocidad)",
+      "modelo": "Reg. Logística",
+      "accuracy": 0.8634,
+      "roc_auc": 0.9409,
+      "acc_parejos": 0.7674
+    },
+    {
+      "variante": "Todo (24 vars, con velocidad)",
+      "modelo": "CatBoost",
+      "accuracy": 0.8715,
+      "roc_auc": 0.9465,
+      "acc_parejos": 0.7791
+    },
+    {
+      "variante": "Todo + duelo (27 vars)",
+      "modelo": "Reg. Logística",
+      "accuracy": 0.9159,
+      "roc_auc": 0.9748,
+      "acc_parejos": 0.8547
+    },
+    {
+      "variante": "Todo + duelo (27 vars)",
+      "modelo": "CatBoost",
+      "accuracy": 0.9253,
+      "roc_auc": 0.9789,
+      "acc_parejos": 0.8779
+    }
+  ],
+  "hito4_variables_duelo_test": [
+    {
+      "conjunto": "Todo (24 vars)",
+      "modelo": "Reg. Logística",
+      "val_roc_auc": 0.9379,
+      "val_accuracy": 0.8592,
+      "test_roc_auc": 0.9409,
+      "test_accuracy": 0.8634,
+      "test_acc_parejos": 0.7674
+    },
+    {
+      "conjunto": "Todo (24 vars)",
+      "modelo": "CatBoost",
+      "val_roc_auc": 0.942,
+      "val_accuracy": 0.8625,
+      "test_roc_auc": 0.9465,
+      "test_accuracy": 0.8715,
+      "test_acc_parejos": 0.7791
+    },
+    {
+      "conjunto": "Todo + duelo (27 vars)",
+      "modelo": "Reg. Logística",
+      "val_roc_auc": 0.9631,
+      "val_accuracy": 0.8982,
+      "test_roc_auc": 0.9748,
+      "test_accuracy": 0.9159,
+      "test_acc_parejos": 0.8547
+    },
+    {
+      "conjunto": "Todo + duelo (27 vars)",
+      "modelo": "CatBoost",
+      "val_roc_auc": 0.969,
+      "val_accuracy": 0.9097,
+      "test_roc_auc": 0.9789,
+      "test_accuracy": 0.9253,
+      "test_acc_parejos": 0.8779
+    },
+    {
+      "conjunto": "Base + duelo (12 vars)",
+      "modelo": "Reg. Logística",
+      "val_roc_auc": 0.9591,
+      "val_accuracy": 0.8942,
+      "test_roc_auc": 0.9727,
+      "test_accuracy": 0.9132,
+      "test_acc_parejos": 0.8532
+    },
+    {
+      "conjunto": "Base + duelo (12 vars)",
+      "modelo": "CatBoost",
+      "val_roc_auc": 0.9621,
+      "val_accuracy": 0.8969,
+      "test_roc_auc": 0.975,
+      "test_accuracy": 0.9166,
+      "test_acc_parejos": 0.8706
+    }
+  ],
+  "hito4_equipos_nuevos_24_vs_27": [
+    {
+      "modelo": "Reg. Logística",
+      "auc_24": 0.8973,
+      "auc_27": 0.9564,
+      "dif_auc_media": 0.0592,
+      "mejora_auc_en_n_de_10": 10,
+      "acc_24": 0.8197,
+      "acc_27": 0.8908,
+      "dif_acc_media": 0.0711
+    },
+    {
+      "modelo": "Random Forest",
+      "auc_24": 0.9007,
+      "auc_27": 0.9566,
+      "dif_auc_media": 0.0559,
+      "mejora_auc_en_n_de_10": 10,
+      "acc_24": 0.8297,
+      "acc_27": 0.9026,
+      "dif_acc_media": 0.0729
+    },
+    {
+      "modelo": "Gradient Boosting",
+      "auc_24": 0.8981,
+      "auc_27": 0.9576,
+      "dif_auc_media": 0.0595,
+      "mejora_auc_en_n_de_10": 10,
+      "acc_24": 0.8229,
+      "acc_27": 0.8945,
+      "dif_acc_media": 0.0716
+    },
+    {
+      "modelo": "CatBoost",
+      "auc_24": 0.8917,
+      "auc_27": 0.9566,
+      "dif_auc_media": 0.0649,
+      "mejora_auc_en_n_de_10": 10,
+      "acc_24": 0.8218,
+      "acc_27": 0.8926,
+      "dif_acc_media": 0.0708
+    }
+  ],
+  "hito4_equipos_nuevos_todos_modelos": [
+    {
+      "conjunto": "Base (Hito 2)",
+      "modelo": "CatBoost",
+      "roc_auc": 0.8949,
+      "accuracy": 0.8245
+    },
+    {
+      "conjunto": "Base (Hito 2)",
+      "modelo": "Gradient Boosting",
+      "roc_auc": 0.8992,
+      "accuracy": 0.8195
+    },
+    {
+      "conjunto": "Base (Hito 2)",
+      "modelo": "Random Forest",
+      "roc_auc": 0.9033,
+      "accuracy": 0.8308
+    },
+    {
+      "conjunto": "Base (Hito 2)",
+      "modelo": "Reg. Logística",
+      "roc_auc": 0.9087,
+      "accuracy": 0.8284
+    },
+    {
+      "conjunto": "Todo",
+      "modelo": "CatBoost",
+      "roc_auc": 0.8917,
+      "accuracy": 0.8218
+    },
+    {
+      "conjunto": "Todo",
+      "modelo": "Gradient Boosting",
+      "roc_auc": 0.8981,
+      "accuracy": 0.8229
+    },
+    {
+      "conjunto": "Todo",
+      "modelo": "Random Forest",
+      "roc_auc": 0.9007,
+      "accuracy": 0.8297
+    },
+    {
+      "conjunto": "Todo",
+      "modelo": "Reg. Logística",
+      "roc_auc": 0.8973,
+      "accuracy": 0.8197
+    },
+    {
+      "conjunto": "Todo + duelo",
+      "modelo": "CatBoost",
+      "roc_auc": 0.9566,
+      "accuracy": 0.8926
+    },
+    {
+      "conjunto": "Todo + duelo",
+      "modelo": "Gradient Boosting",
+      "roc_auc": 0.9576,
+      "accuracy": 0.8945
+    },
+    {
+      "conjunto": "Todo + duelo",
+      "modelo": "Random Forest",
+      "roc_auc": 0.9566,
+      "accuracy": 0.9026
+    },
+    {
+      "conjunto": "Todo + duelo",
+      "modelo": "Reg. Logística",
+      "roc_auc": 0.9564,
+      "accuracy": 0.8908
+    }
+  ],
+  "hito4_simulador_concordancia": {
+    "Secuencial (orden del equipo)": 0.6118,
+    "Secuencial (más rápidos primero)": 0.6482,
+    "Todos contra todos (36 duelos)": 0.6597
+  },
+  "hito4_datos_sinteticos_usados": false
+}
